@@ -64,13 +64,14 @@ abstract class AbstractAddNodeTool extends Tool
             throw new \InvalidArgumentException("NodeType '{$nodeTypeName}' is not of type '{$this->requiredNodeTypeName}'");
         }
 
+        // The third argument of createNode() is the node identifier (string), not properties.
+        // createNode() already applies node-type default values and auto-creates child nodes internally.
         $newNode = $parentNode->createNode(
             $nodeName ?? uniqid('node-'),
-            $nodeType,
-            $nodeType->getDefaultValuesForProperties($nodeProperties)
+            $nodeType
         );
 
-        // Set additional properties
+        // Set the caller-supplied properties
         foreach ($nodeProperties as $propertyName => $propertyValue) {
             $newNode->setProperty($propertyName, $propertyValue);
         }
