@@ -75,7 +75,8 @@ class UpdateContentTool extends Tool implements ToolConstructor
         $node = $this->getNodeByAddress($nodeAddress);
         $nodeType = $node->getNodeType();
 
-        if (!$nodeType->hasProperty($propertyName)) {
+        // Legacy NodeType has no hasProperty(); check the configured properties array instead.
+        if (!\array_key_exists($propertyName, $nodeType->getProperties())) {
             throw new \InvalidArgumentException("Node of type {$nodeType->getName()} does not have property with name: '{$propertyName}'");
         }
 
